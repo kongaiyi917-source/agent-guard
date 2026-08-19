@@ -1,0 +1,37 @@
+name: Bug report
+description: Create a report to help us improve agent-guard
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing a bug report! Please provide as much detail as possible.
+  - type: input
+    id: version
+    attributes:
+      label: agent-guard Version
+      placeholder: "e.g. 0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Explain the bug or false positive / negative detection.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproducing Command / Snippet
+      description: The shell command or Python invocation that triggered the unexpected behavior.
+      render: bash
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Operating System & Python Version
+      placeholder: "Ubuntu 22.04 / Python 3.11.4 / bash 5.1"
+    validations:
+      required: true

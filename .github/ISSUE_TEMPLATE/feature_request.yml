@@ -1,0 +1,28 @@
+name: Feature / Rule Proposal
+description: Suggest a new security rule or feature enhancement for agent-guard
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We welcome proposals for new danger detection patterns and sandbox capabilities!
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem & Risk Context
+      description: What AI agent behavior or malicious pattern should be mitigated?
+    validations:
+      required: true
+  - type: textarea
+    id: proposed-rule
+    attributes:
+      label: Proposed Rule Specification
+      description: Example dangerous command, regex pattern, and proposed risk level (Low/Med/High/Critical).
+      render: python
+    validations:
+      required: true
+  - type: textarea
+    id: remediation
+    attributes:
+      label: Remediation Advice
+      description: What guidance should be presented back to the AI Agent or developer?

@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-guard"
+version = "0.1.0"
+authors = [
+  { name = "agent-guard Team", email = "security@agent-guard.dev" },
+]
+description = "Zero-Dependency Pre-Execution Command Interceptor & Safety Guardrails for AI Coding Agents."
+readme = "README.md"
+requires-python = ">=3.8"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Topic :: Security",
+    "Topic :: Software Development :: Interpreters",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS :: MacOS X",
+    "Operating System :: Microsoft :: Windows",
+]
+keywords = [
+    "ai-agent",
+    "llm-security",
+    "command-interceptor",
+    "openai-codex",
+    "bash-interceptor",
+    "hallucination-defense",
+    "zero-dependency",
+]
+
+[project.urls]
+Homepage = "https://github.com/kongaiyi917-source/agent-guard"
+Documentation = "https://github.com/kongaiyi917-source/agent-guard#readme"
+Issues = "https://github.com/kongaiyi917-source/agent-guard/issues"
+Repository = "https://github.com/kongaiyi917-source/agent-guard"
+
+[project.scripts]
+agent-guard = "agent_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["agent_guard*"]
