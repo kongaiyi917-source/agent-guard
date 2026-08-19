@@ -3,7 +3,7 @@
 <div align="center">
 
 [![CI Test Suite](https://github.com/kongaiyi917-source/agent-guard/actions/workflows/ci.yml/badge.svg)](https://github.com/kongaiyi917-source/agent-guard/actions)
-[![Python Version](https://img.shields.io/badge/python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://pypi.org/project/agent-guard/)
+[![Python Version](https://img.shields.io/badge/python-3.8%20%7C%203.9%20%7C%203.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue.svg)](https://github.com/kongaiyi917-source/agent-guard)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20(Pure%20Stdlib)-success.svg)](https://github.com/kongaiyi917-source/agent-guard)
 [![Security Policy](https://img.shields.io/badge/security-audited-brightgreen.svg)](SECURITY.md)
