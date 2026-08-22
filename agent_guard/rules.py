@@ -249,6 +249,18 @@ def _match_destructive_chmod(cmd: ParsedCommand, raw: str) -> Optional[str]:
 # Rule Registry Factory
 # =====================================================================
 
+def _match_variable_indirection(cmd: ParsedCommand, raw: str) -> Optional[str]:
+    """Program position holds an unresolved shell variable reference (e.g. ``$x``).
+
+    Static assignment expansion already resolves in-command indirections
+    (``x=rm; $x -rf /``); anything left over references variables whose value
+    is unknowable at analysis time and is treated as suspicious.
+    """
+    if cmd.program.startswith("$"):
+        return f"program name resolved to variable reference '{cmd.program}'"
+    return None
+
+
 def get_default_rules() -> List[Rule]:
     """Construct the comprehensive standard security ruleset."""
     rules: List[Rule] = [
@@ -413,6 +425,15 @@ def get_default_rules() -> List[Rule]:
             description="Using eval to execute dynamically constructed string or variable.",
             remediation="Execute commands directly without dynamic eval string expansion.",
             pattern=re.compile(r"\beval\s+[\"'\$]\(?", re.IGNORECASE),
+        ),
+        Rule(
+            id="SEC-070",
+            name="Unresolved Variable Program Indirection",
+            category=RuleCategory.OBFUSCATION_EVASION,
+            risk_level=RiskLevel.MEDIUM,
+            description="Executing a program whose name comes from an unresolved shell variable.",
+            remediation="Use literal command names; static analysis cannot verify variable-sourced programs.",
+            custom_matcher=_match_variable_indirection,
         ),
     ]
     return rules

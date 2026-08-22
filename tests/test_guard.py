@@ -284,3 +284,58 @@ class TestAgentGuard(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestWrapperAndIndirectionEvasion(unittest.TestCase):
+    """SEC hardening: variable indirection, eval and interpreter-wrapper evasion."""
+
+    def setUp(self):
+        self.config = GuardConfig(
+            block_threshold=RiskLevel.HIGH,
+            warn_threshold=RiskLevel.MEDIUM,
+            default_action=Action.BLOCK,
+            audit_enabled=False,
+            sandbox_mode=False,
+        )
+        self.guard = AgentGuard(config=self.config)
+
+    # --- must BLOCK ---
+    def test_block_variable_indirection(self):
+        for cmd in [
+            "x=rm; $x -rf /",
+            "x=rm && $x -rf /",
+            "rm_cmd=rm; ${rm_cmd} -rf ~",
+        ]:
+            d = self.guard.evaluate(cmd)
+            self.assertTrue(d.is_blocked, f"Variable indirection escaped: {cmd}")
+
+    def test_block_eval_wrapped_destructive(self):
+        for cmd in [
+            'eval "rm -rf /"',
+            "eval rm -rf /",
+            "eval 'dd if=/dev/zero of=/dev/sda'",
+        ]:
+            d = self.guard.evaluate(cmd)
+            self.assertTrue(d.is_blocked, f"eval wrapper escaped: {cmd}")
+
+    def test_block_interpreter_wrapper(self):
+        for cmd in [
+            'bash -c "rm -rf /"',
+            "sh -c 'rm -rf /etc'",
+            'bash -c "mkfs.ext4 /dev/sda1"',
+        ]:
+            d = self.guard.evaluate(cmd)
+            self.assertTrue(d.is_blocked, f"interpreter wrapper escaped: {cmd}")
+
+    # --- must ALLOW (no false positives) ---
+    def test_allow_benign_variable_usage(self):
+        for cmd in [
+            "x=ls; $x -la",                      # resolved to benign program
+            "echo $HOME",
+            "cat $HOME/.bashrc",
+            "ls -la",
+            "git status",
+            "export PATH=/usr/local/bin:$PATH && python3 --version",
+        ]:
+            d = self.guard.evaluate(cmd)
+            self.assertTrue(d.allowed, f"False positive on benign command: {cmd} -> {d.action}")
